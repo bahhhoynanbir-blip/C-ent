@@ -1,0 +1,61 @@
+{
+  "name": "denezo-client",
+  "productName": "Denezo Client",
+  "version": "0.1.1",
+  "description": "Denezo Client: Minecraft 1.21.11 Fabric launcher",
+  "main": "main.js",
+  "author": "Denezo",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "test": "node test/test.js"
+  },
+  "dependencies": {
+    "adm-zip": "0.5.16",
+    "skinview3d": "3.4.1"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "dev.denezo.client",
+    "productName": "Denezo Client",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bundled-mods",
+        "to": "bundled-mods",
+        "filter": [
+          "*.jar"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Denezo-Client-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Denezo-Client-${version}-portable.${ext}"
+    }
+  }
+}

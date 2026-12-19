@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: file: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' data: blob:">
+<title>Denezo Client</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="snow"></canvas>
+<div id="shade"></div>
+
+<header id="top">
+  <div id="logo"><span class="gem"></span><b>DENEZO</b><i>CLIENT</i></div>
+  <nav id="nav">
+    <button data-page="play" class="on">Oyna</button>
+    <button data-page="library">Kütüphane</button>
+    <button data-page="servers">Sunucular</button>
+    <button data-page="keys">Tuş Atamaları</button>
+    <button data-page="settings">Ayarlar</button>
+  </nav>
+  <div id="right">
+    <button id="acc" title="Hesap"><span id="accName">Giriş yap</span><img id="accHead" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></button>
+    <div id="winbtns"><button id="wmin">–</button><button id="wmax">▢</button><button id="wclose">✕</button></div>
+  </div>
+</header>
+
+<main>
+  <section id="page-play" class="page on">
+    <div id="stage">
+      <canvas id="skin"></canvas>
+      <div id="tag"><b id="tagName">Misafir</b><span>Sen</span></div>
+      <div id="dragHint">Karakteri fareyle çevir</div>
+    </div>
+
+    <div id="card-player" class="glass">
+      <img id="cpHead" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><div><b id="cpName">Misafir</b><small id="cpSub">Hesap bağla</small></div>
+      <button id="cpLogin" class="mini">Giriş</button>
+      <button id="cpFolder" class="mini ghost" title="Oyun klasörü">📁</button>
+      <button id="cpConsole" class="mini ghost" title="Konsol">▤</button>
+    </div>
+
+    <div id="card-play" class="glass">
+      <div class="tabs2"><button data-pt="single" class="on">Tek kişilik</button><button data-pt="multi">Çok oyunculu</button></div>
+      <div id="pcBody"></div>
+      <div id="pcRow"><button id="playBtn">Oyna</button><button id="quickBtn" class="ghost" title="Son sunucuya gir">⮕<small>Hızlı</small></button></div>
+      <div id="pcRecent"><span>Son</span><div id="recentChips"></div></div>
+    </div>
+  </section>
+
+  <section id="page-library" class="page">
+    <div class="pagehead"><h2>Mod Kütüphanesi</h2><p>Modrinth ve CurseForge'dan Fabric 1.21.11 uyumlu modlar. Gerekli bağımlılıklar kendiliğinden kurulur.</p></div>
+    <div class="lib">
+      <div class="libL glass">
+        <div class="searchbar">
+          <input id="libQ" placeholder="Mod ara (boş bırakırsan popüler olanlar)">
+          <select id="libSrc"><option value="all">Hepsi</option><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
+          <button id="libGo">Ara</button>
+        </div>
+        <div id="libNote" class="note"></div>
+        <div id="libRes"></div>
+        <button id="libMore" class="ghost hidden">Daha fazla</button>
+      </div>
+      <div class="libR glass">
+        <div class="rowh"><b>Kurulu modlar</b><span><button id="libAdd" class="mini ghost">.jar ekle</button><button id="libDir" class="mini ghost">Klasör</button></span></div>
+        <div id="libInst"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-servers" class="page">
+    <div class="pagehead"><h2>Sunucular</h2><p>Adresini ve istersen giriş şifreni kaydet. Şifre bu bilgisayarda şifrelenir; oyuna girince giriş komutu otomatik gönderilir.</p></div>
+    <div class="glass wide"><div class="rowh"><b>Kayıtlı sunucular</b><button id="srvAdd" class="mini">+ Sunucu ekle</button></div><div id="srvList"></div></div>
+    <div class="glass wide">
+      <div class="rowh"><b>Otomatik yeniden bağlan</b></div>
+      <label class="chk"><input type="checkbox" id="arOn"> Sunucudan düşersem veya atılırsam kendiliğinden tekrar gir</label>
+      <div class="grid2"><label>Bekleme (sn)<input type="number" id="arDelay" min="2" max="60"></label><label>En fazla deneme<input type="number" id="arMax" min="1" max="50"></label></div>
+      <p class="note">Bu özellik DenezoEsp modu ile çalışır. Mod kurulu değilse yeniden bağlanma ve otomatik giriş yapılmaz. Kendi isteğinle çıkınca tekrar girmez.</p>
+    </div>
+  </section>
+
+  <section id="page-keys" class="page">
+    <div class="pagehead"><h2>Tuş Atamaları</h2><p>Oyunu açmadan tuşları değiştir. Bir satıra tıkla, sonra yeni tuşa bas. Esc iptal, Delete atamayı kaldırır.</p></div>
+    <div class="glass wide"><div class="rowh"><b id="keysTitle">Tuşlar</b><button id="keysReset" class="mini ghost">Varsayılana dön</button></div><div id="keysList"></div></div>
+  </section>
+
+  <section id="page-settings" class="page">
+    <div class="pagehead"><h2>Ayarlar</h2></div>
+    <div class="setgrid">
+      <div class="glass">
+        <div class="rowh"><b>Oyun</b></div>
+        <label>Bellek (RAM): <b id="ramV"></b><input type="range" id="ram" min="1024" max="16384" step="512"></label>
+        <label>Java yolu (boşsa otomatik)<span class="inl"><input id="javaP" placeholder="Otomatik indirilir"><button id="javaPick" class="mini ghost">Seç</button></span></label>
+        <label class="chk"><input type="checkbox" id="closeL"> Oyun açılınca launcher'ı küçült</label>
+        <div class="rowh"><b>Modlar</b></div>
+        <div id="modToggles"></div>
+        <label class="chk"><input type="checkbox" id="bundledOn"> DenezoEsp modunu kur <small id="bundledNote"></small></label>
+      </div>
+      <div class="glass">
+        <div class="rowh"><b>Hesap ve anahtarlar</b></div>
+        <label>Azure Client ID (Microsoft girişi için)<input id="clientId" placeholder="00000000-0000-0000-0000-000000000000"></label>
+        <details><summary>Client ID nasıl alınır?</summary>
+          <ol class="steps"><li>portal.azure.com adresinde <b>Microsoft Entra ID &gt; Uygulama kayıtları &gt; Yeni kayıt</b>.</li>
+          <li>Hesap türü: <b>Herhangi bir kuruluş dizinindeki hesaplar ve kişisel Microsoft hesapları</b>.</li>
+          <li><b>Kimlik doğrulama</b> sayfasında <b>Genel istemci akışlarına izin ver</b> seçeneğini <b>Evet</b> yap.</li>
+          <li>Genel bakıştaki <b>Uygulama (istemci) kimliği</b>ni buraya yapıştır.</li>
+          <li>Mojang yeni uygulamaları elle onaylar; onay gelmeden giriş "Invalid app registration" hatası verebilir. Başvuru: aka.ms/mce-reviewappid</li></ol>
+        </details>
+        <label>CurseForge API anahtarı (isteğe bağlı)<input id="cfKey" type="password" placeholder="console.curseforge.com"></label>
+        <div class="rowh"><b>Görünüm</b></div>
+        <div class="inl"><button id="bgPick" class="ghost">Arka plan resmi seç</button><button id="bgClear" class="ghost">Kaldır</button></div>
+        <p id="secNote" class="note"></p>
+        <div class="inl"><button id="openMods" class="ghost">Mod klasörü</button><button id="openLogs" class="ghost">Kayıtlar</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"><span>DENEZO CLIENT</span><span id="footV"></span><span class="sig">Denezo tarafından yapılmıştır</span></footer>
+
+<div id="overlay" class="hidden"><div class="box glass"><h3 id="ovTitle">Hazırlanıyor</h3><div class="bar"><i id="ovBar"></i></div><p id="ovText"></p><button id="ovHide" class="ghost">Gizle</button></div></div>
+<div id="modal" class="hidden"><div class="box glass" id="modalBox"></div></div>
+<div id="console" class="hidden"><div class="rowh"><b>Oyun konsolu</b><span><button id="conClear" class="mini ghost">Temizle</button><button id="conClose" class="mini">Kapat</button></span></div><pre id="conOut"></pre></div>
+<div id="toast"></div>
+<script src="vendor/skinview3d.bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
